@@ -9,7 +9,7 @@ Updated November 28, 2026.
 This is a codebook for the `data\clean\use_of_force_data.csv`, explored using `scripts\force_data_eda.ipynb` and cleaned using `force_data_processing.ipynb`. The raw data comes from the Berkeley Police Department's Transparency Hub and is described below:
 
 | **File Name** | **Data Name** | **Source** | **Data Structure** |
-|----|----|----|----|----|----|
+|----|----|----|----|
 |`use_of_force.csv`|Berkeley PD - Use of Force Data (2021 – 2026)|[Link](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/589c81d7e33f49748525c9c9df751ab7/about)|CSV|
 
 This dataset is structured in **long format** (`Incident × Subject × Force Action`), filtered to incidents occurring within the City of Berkeley between `2021-03-01` and `2026-04-30` (7,530 rows across 1,561 unique incidents , 5,851 unique force actions**, and 1,541 unique subjects). In multi-subject or multi-action incidents, subject records repeat across each force action and force actions repeat across each subject on scene; analyses should deduplicate by `use_of_force_number` (for action-level counts) or `(incident_number, subject_incident_number)` (for subject-level counts).
