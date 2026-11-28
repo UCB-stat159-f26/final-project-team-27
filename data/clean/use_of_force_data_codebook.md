@@ -4,11 +4,11 @@ Authors of this codebook: Urwa Irfan, Melanie T. Huynh, Anh Tran
 
 Updated November 28, 2026.
 
-*We, the authors, duly note that the data descriptions for describing the contents of the CSV are our interpretations of what the data represents. These descriptions are based on our experiences preprocessing the data for replication and our interpretations of what titles/descriptions originally exist in the dataset.*
+*The descriptions below are based on our interpretation of the original field names and our experience during the cleaning and preprocessing phase of the dataset.*
 
 This is a codebook for the `data\clean\use_of_force_data.csv`, explored using `scripts\force_data_eda.ipynb` and cleaned using `force_data_processing.ipynb`. The raw data comes from the Berkeley Police Department's Transparency Hub and is described below:
 
-| **File Name** | **Data Name** | **Source** | **Data Structure** | **Upload Date** | **Updated Date** |
+| **File Name** | **Data Name** | **Source** | **Data Structure** |
 |----|----|----|----|----|----|
 |`use_of_force.csv`|Berkeley PD - Use of Force Data (2021 – 2026)|[Link](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/589c81d7e33f49748525c9c9df751ab7/about)|CSV|
 
