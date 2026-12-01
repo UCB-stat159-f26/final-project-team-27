@@ -10,7 +10,7 @@ from email.utils import parsedate_to_datetime
 # a lot of time spent on https://docs.python.org/3/library/re.html#special-characters
 
 # expected output columns after processing
-OUTPUT_COLUMNS = ["location_type", "normalized_location", "city", "latitude", "longitude"]
+OUTPUT_COLUMNS = ["LocationType", "NormalizedLocation", "Latitude", "Longitude"]
 
 # Geocoder database for city of Berkeley 
 GEOCODER = (
@@ -26,11 +26,10 @@ def convert_to_coords(data, min_score=90, batch_size=1000, max_workers=4):
     Keeps all rows; only text geocoding is restricted to the Berkeley city label.
     Returns: 
         DataFrame with columns
-            "location_type"::string, 
-            "normalized_location"::string, 
-            "city"::string, 
-            "latitude"::float, 
-            "longitude"::float
+            "LocationType"::string, 
+            "NormalizedLocation"::string, 
+            "Latitude"::float, 
+            "Longitude"::float
     """
     if not 0 <= min_score <= 100:
         raise ValueError("min_score must be between 0 and 100")
@@ -76,11 +75,10 @@ def convert_to_coords(data, min_score=90, batch_size=1000, max_workers=4):
         if pair is not None and location_type == "missing": location_type = "coordinates"
 
         records.append({
-            "location_type": location_type,
-            "normalized_location": normalized,
-            "city": city,
-            "latitude": pair[0] if pair is not None else None,
-            "longitude": pair[1] if pair is not None else None,
+            "LocationType": location_type,
+            "NormalizedLocation": normalized,
+            "Latitude": pair[0] if pair is not None else None,
+            "Longitude": pair[1] if pair is not None else None,
         })
 
         if pair is None: # only query rows without a usable coordinate pair
@@ -107,13 +105,13 @@ def convert_to_coords(data, min_score=90, batch_size=1000, max_workers=4):
 
                     if pair is not None:
                         for position in pending[key]: # fill every row that used this same query
-                            records[position]["latitude"], records[position]["longitude"] = pair[0], pair[1]
+                            records[position]["Latitude"], records[position]["Longitude"] = pair[0], pair[1]
 
     # keep every input row and its index, including rows without coordinates
     result = pd.DataFrame(records, index=data.index, columns=OUTPUT_COLUMNS)
 
-    result[OUTPUT_COLUMNS[:3]] = (result[OUTPUT_COLUMNS[:3]].astype("string"))
-    result[["latitude", "longitude"]] = (result[["latitude", "longitude"]].astype("Float64")) # allow missing coordinates
+    result[OUTPUT_COLUMNS[:2]] = (result[OUTPUT_COLUMNS[:2]].astype("string"))
+    result[["Latitude", "Longitude"]] = (result[["Latitude", "Longitude"]].astype("Float64")) # allow missing coordinates
 
     return result
 
@@ -121,7 +119,7 @@ def rejected_mask(processed):
     """
     Returns: Boolean series where True means the row has no accepted coordinate pair.
     """
-    return processed[["latitude", "longitude"]].isna().any(axis=1)
+    return processed[["Latitude", "Longitude"]].isna().any(axis=1)
 
 def rejected_rows(data, processed):
     """
@@ -144,12 +142,32 @@ def prepare_df(data):
         raise TypeError("data must be a pandas DataFrame")
 
     names = [re.sub(r"[\s_]+", "", str(column)).lower() for column in data.columns] # treat spaces and underscores the same
+    output_names = {re.sub(r"[\s_]+", "", column).lower() for column in OUTPUT_COLUMNS}
 
-    if len(names) != len(set(names)): # two source columns cannot become the same normalized name
-        raise ValueError("Source columns become ambiguous after normalization")
+    columns = {}
+    for position, name in enumerate(names):
+        columns.setdefault(name, []).append(position)
 
-    df = data.copy(deep=False)
-    df.columns = names
+    selected = []
+    for name, positions in columns.items():
+        if len(positions) == 1:
+            selected.append(positions[0])
+            continue
+
+        original = [position for position in positions if str(data.columns[position]) not in OUTPUT_COLUMNS]
+        if name not in output_names or len(positions) != 2 or len(original) != 1:
+            raise ValueError(f"Source columns become ambiguous after normalization: {name}")
+        selected.append(original[0])
+
+    coordinate_names = ["latitude", "longitude"]
+    if any(len(columns.get(name, [])) > 1 for name in coordinate_names):
+        for name in coordinate_names:
+            original = [position for position in columns.get(name, []) if str(data.columns[position]) != name]
+            if len(original) != 1:
+                raise ValueError("Latitude and longitude must have an unambiguous original coordinate pair.")
+
+    df = data.iloc[:, selected].copy()
+    df.columns = list(columns)
 
     return df
 
@@ -161,7 +179,8 @@ def clean_string(value):
     """
     if pd.isna(value):
         return "" # do this before converting to text s.t. missing values do not become "NAN"
-    return " ".join(str(value).upper().split())  
+    text = " ".join(str(value).upper().split())
+    return "" if text == "NA" else text
 
 # block numbers
 def block_number_string(value):
@@ -172,33 +191,43 @@ def location_text(row):
     Extracts location text from a row. 
     Returns: location description :: string
     """
+    text = ""
     if "locationtype" in row: # newer stop data uses separate fields for each location type
         location_type = clean_string(row.get("locationtype"))
 
-        if location_type  == "BLKNUMBER":
+        if location_type == "BLKNUMBER":
             number = block_number_string(row.get("blocknumber"))
             street = clean_string(row.get("streetname"))
-            return f"{number} BLOCK OF {street}" if number and street else ""
+            text = f"{number} BLOCK OF {street}" if number and street else ""
 
-        if location_type == "INTERSECTION":
+        elif location_type == "INTERSECTION":
             first = clean_string(row.get("crossstreet1"))
             second = clean_string(row.get("crossstreet2"))
-            return f"{first} & {second}" if first and second else ""
+            text = f"{first} & {second}" if first and second else ""
 
-        if location_type == "HIGHWAYANDEXIT":
+        elif location_type == "HIGHWAYANDEXIT":
             highway = clean_string(row.get("highway"))
             exit_name = clean_string(row.get("closestexit"))
-            return f"HIGHWAY {highway} EXIT {exit_name}" if highway or exit_name else ""
+            text = f"HIGHWAY {highway} EXIT {exit_name}" if highway or exit_name else ""
 
-        if location_type == "OTHER":
-            return row.get("otherlocationdesc")
+        elif location_type == "OTHER":
+            text = row.get("otherlocationdesc")
 
-        return ""
+    text = clean_string(text)
+    if text:
+        return text
 
     if "blockaddress" in row: # cases and force use this name after column normalization
-        return row.get("blockaddress")
+        text = clean_string(row.get("blockaddress"))
+        if text:
+            return text
 
-    return row.get("locationdescription") # older stop data keeps the location in one text field
+    for column in ["locationdescription", "otherlocationdesc", "normalizedlocation"]:
+        text = clean_string(row.get(column))
+        if text:
+            return text # fall back to supplied text when structured fields are unavailable
+
+    return ""
 
 # normalize data
 def normalize_location(value):
