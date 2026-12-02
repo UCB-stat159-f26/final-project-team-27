@@ -31,7 +31,7 @@ def add_spatial_columns(data):
 
 def main():
     PATH_TO_CLEAN_DATA = "data/clean/"
-    files = ["arrests_data.csv", "stop_data.csv",] # "force_data.csv"]
+    files = ["arrests_data.csv", "stop_data.csv", "use_of_force_data.csv"]
     cleaned = {filename : pd.read_csv(PATH_TO_CLEAN_DATA + filename, dtype="string", keep_default_na=False)
     for filename in files}
 
