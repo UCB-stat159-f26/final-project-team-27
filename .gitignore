@@ -3,3 +3,8 @@ scripts/working_*
 /scripts/reviewing_all_data.ipynb
 /scripts/__pycache__/
 /.vscode/
+data/*/.ipynb_checkpoints
+scripts/.ipynb_checkpoints
+scripts/force_data_analysis.ipynb
+scripts/force_data_eda.ipynb
+
