@@ -40,6 +40,10 @@ This dataset is structured in **long format** (`Incident × Subject × Force Act
 | `force_technique` | `string` | Derived force technique name with the `Level X ` prefix stripped from `use_of_force_type` (e.g., `Grab`, `Control Hold PCT`, `Body Weight`). `NaN` if `use_of_force_type` is `NaN`. |
 | `subject_arrested_bool` | `bool` | Derived boolean encoding of `subject_arrested` (`True` if `Yes`, `False` if `No`). |
 | `n_subjects_in_incident` | `integer` |  Derived count of unique `subject_incident_number` values associated with the `incident_number` (`1` for single-subject encounters; `>1` for multi-subject cross-joined encounters; `0` when `subject_incident_number` is `NaN`). |
+| `LocationType` | `string` | Standardized spatial classification: `block`, `intersection`, `address`, `coordinates`, or `other`. `coordinates` indicates a recognized embedded coordinate pair or usable supplied coordinates without location text. `other` includes unsupported descriptions and rows whose coordinates remain unresolved. | 
+| `NormalizedLocation` | `string` | Normalized input location description used for spatial processing. Text is uppercased, extra whitespace is removed, blocks use `NUMBER BLOCK OF STREET`, and intersections use `STREET & STREET`. Recognized embedded coordinates use `latitude;longitude`. |
+| `Latitude` | `float` | Final decimal latitude under the WGS84/EPSG:4326 coordinate convention. A usable supplied coordinate pair is retained; otherwise an accepted geocoder result or recognized embedded pair supplies the coordinates. `NaN` if no coordinate pair is accepted. |
+| `Longitude` | `float` | Final decimal longitude paired with `Latitude`, under the WGS84/EPSG:4326 coordinate convention. Uses the same coordinate-selection rules as `Latitude`. `NaN` if no coordinate pair is accepted. |
 
 `subject_role` categories (7 total):
 

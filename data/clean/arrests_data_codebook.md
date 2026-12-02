@@ -30,6 +30,10 @@ Empty CSV cells represent missing values. Literal source labels, including `"Non
 | `City` | `string` | Event city supplied by the source. Retained records match `BERKELEY` after trimming whitespace and normalizing capitalization for comparison. |
 | `ZIP_Code` | `string` | ZIP code supplied by the source, retained as an identifier. |
 | `ObjectId` | `string` | Source-table record identifier, retained for traceability. |
+| `LocationType` | `string` | Standardized spatial classification: `block`, `intersection`, `address`, `coordinates`, or `other`. `coordinates` indicates a recognized embedded coordinate pair or usable supplied coordinates without location text. `other` includes unsupported descriptions and rows whose coordinates remain unresolved. | 
+| `NormalizedLocation` | `string` | Normalized input location description used for spatial processing. Text is uppercased, extra whitespace is removed, blocks use `NUMBER BLOCK OF STREET`, and intersections use `STREET & STREET`. Recognized embedded coordinates use `latitude;longitude`. |
+| `Latitude` | `float` | Final decimal latitude under the WGS84/EPSG:4326 coordinate convention. A usable supplied coordinate pair is retained; otherwise an accepted geocoder result or recognized embedded pair supplies the coordinates. `NaN` if no coordinate pair is accepted. |
+| `Longitude` | `float` | Final decimal longitude paired with `Latitude`, under the WGS84/EPSG:4326 coordinate convention. Uses the same coordinate-selection rules as `Latitude`. `NaN` if no coordinate pair is accepted. |
 
 **Preprocessing rules**
 - Records are retained when the event city matches `BERKELEY` after whitespace trimming and case normalization.

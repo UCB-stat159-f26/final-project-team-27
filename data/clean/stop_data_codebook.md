@@ -45,6 +45,10 @@ Each row of the processed CSV corresponds to a specific stop. Each stop has the 
 | `CitationForInfractionOffense` | `string` | The vehicle code name and number violated if `ResultOfStop` includes Citation for infraction. NaN otherwise. |
 | `InfieldCiteRelOffense` | `string` | The vehicle code name and number violated if `ResultOfStop` includes In-field cite and release. NaN otherwise. |
 | `CustodialArrestNoWarrantOffense` | `string` | The vehicle code name and number violated if `ResultOfStop` includes Custodial arrest without warrant. NaN otherwise. |
+| `LocationDescription` | `string` | Original free-text location description retained from the older stop records. May describe a block, intersection, address, or less-specific location. `NaN` if unreported. |
+| `NormalizedLocation` | `string` | Normalized input location description used for spatial processing. Text is uppercased, extra whitespace is removed, blocks use `NUMBER BLOCK OF STREET`, and intersections use `STREET & STREET`. Recognized embedded coordinates use `latitude;longitude`. |
+| `Latitude` | `float` | Final decimal latitude under the WGS84/EPSG:4326 coordinate convention. A usable supplied coordinate pair is retained; otherwise an accepted geocoder result or recognized embedded pair supplies the coordinates. `NaN` if no coordinate pair is accepted. |
+| `Longitude` | `float` | Final decimal longitude paired with `Latitude`, under the WGS84/EPSG:4326 coordinate convention. Uses the same coordinate-selection rules as `Latitude`. `NaN` if no coordinate pair is accepted. |
 
 `NonForceActionsTaken` categories:
 
