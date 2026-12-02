@@ -1,1 +1,6 @@
 scripts/.ipynb_checkpoints
+*/__pycache__
+scripts/working_*
+/scripts/reviewing_all_data.ipynb
+/scripts/__pycache__/
+/.vscode/
