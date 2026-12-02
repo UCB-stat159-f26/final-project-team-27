@@ -10,9 +10,9 @@ This is a codebook for the `data\clean\use_of_force_data.csv`, explored using `s
 
 | **File Name** | **Data Name** | **Source** | **Data Structure** |
 |----|----|----|----|
-|`data\raw\use_of_force.csv`|Berkeley PD - Use of Force Data (2021 – 2026)|[Link](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/589c81d7e33f49748525c9c9df751ab7/about)|CSV|
+|`use_of_force.csv`|Berkeley PD - Use of Force Data (2021 – 2026)|[Link](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/589c81d7e33f49748525c9c9df751ab7/about)|CSV|
 
-This dataset is structured in **long format** (`Incident × Subject × Force Action`), filtered to incidents occurring within the City of Berkeley between `2021-03-01` and `2026-04-30` *(7,530 rows across 1,561 unique incidents, 5,851 unique force actions, and 1,541 unique subjects)*. In multi-subject or multi-action incidents, subject records repeat across each force action and force actions repeat across each subject on scene; analyses should deduplicate by `use_of_force_number` (for action-level counts) or `(incident_number, subject_incident_number)` (for subject-level counts).
+This dataset is structured in **long format** (`Incident × Subject × Force Action`), filtered to incidents occurring within the City of Berkeley between `2021-03-01` and `2026-04-30` (7,530 rows across 1,561 unique incidents , 5,851 unique force actions**, and 1,541 unique subjects). In multi-subject or multi-action incidents, subject records repeat across each force action and force actions repeat across each subject on scene; analyses should deduplicate by `use_of_force_number` (for action-level counts) or `(incident_number, subject_incident_number)` (for subject-level counts).
 
 `NaN` types do exist as entries in the dataset and are interpreted as missing values (raw `"Unknown"` and `"Not Appl"` strings were standardized to `NaN` during preprocessing). Columns marked with * have a longer list of categories, noted at the end of this file.
 
