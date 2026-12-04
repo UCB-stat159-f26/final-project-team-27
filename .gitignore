@@ -1,7 +1,7 @@
 */__pycache__
+*/*/__pycache__
 scripts/working_*
 /scripts/reviewing_all_data.ipynb
-/scripts/__pycache__/
 /.vscode/
 data/*/.ipynb_checkpoints
 scripts/.ipynb_checkpoints
