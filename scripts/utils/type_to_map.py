@@ -31,7 +31,8 @@ def type_to_map(data, type_column, datetime_column, locations, types,
         locations::dict containing {location name: (latitude, longitude)}.
         types::list of category values in the desired legend order.
         closure::date interpreted at midnight in America/Los_Angeles.
-        years::positive integer giving calendar years on each side of closure.
+        years::positive integer giving calendar years on each side of closure,
+            or None to use the full local-calendar-date coverage of the input.
         radius::latitude-equivalent degrees, using the spatial_range convention.
             The default radius is approximately 561 meters around Berkeley.
         radius_scale::positive multiplier for bubble radii.
@@ -46,7 +47,8 @@ def type_to_map(data, type_column, datetime_column, locations, types,
     required = [type_column, datetime_column, "Latitude", "Longitude"]
     missing = [column for column in required if column not in data.columns]
     if missing: raise ValueError(f"Missing required columns: {missing}")
-    if not isinstance(years, int) or years < 1: raise ValueError("years must be a positive integer")
+    if years is not None and (not isinstance(years, int) or years < 1):
+        raise ValueError("years must be a positive integer or None")
     if not math.isfinite(radius) or radius <= 0: raise ValueError("radius must be finite and positive")
     if not math.isfinite(radius_scale) or radius_scale <= 0: raise ValueError("radius_scale must be finite and positive")
     if not locations: raise ValueError("Supply at least one location")
@@ -65,8 +67,9 @@ def type_to_map(data, type_column, datetime_column, locations, types,
         else closure.tz_convert("America/Los_Angeles")
     ).normalize()
 
-    start = closure - pd.DateOffset(years=years)
-    end = closure + pd.DateOffset(years=years)
+    if years is not None:
+        start = closure - pd.DateOffset(years=years)
+        end = closure + pd.DateOffset(years=years)
 
     # work on a copy so the original cleaned dataset remains unchanged
     df = data.copy()
@@ -74,6 +77,14 @@ def type_to_map(data, type_column, datetime_column, locations, types,
     df[datetime_column] = pd.to_datetime(
         df[datetime_column].map(local_datetime), utc=True
     ).dt.tz_convert("America/Los_Angeles")
+
+    if years is None:
+        dates = df[datetime_column].dropna()
+        if dates.empty: raise ValueError("No usable timestamps supplied")
+        start = dates.min().normalize()
+        end = dates.max().normalize() + pd.DateOffset(days=1)
+        if not start < closure < end:
+            raise ValueError("Full-data mode requires dates before and after closure")
 
     df[type_column] = df[type_column].astype("string").fillna("Unknown")
 
