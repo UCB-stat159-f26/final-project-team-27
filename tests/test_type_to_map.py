@@ -1,6 +1,7 @@
 import matplotlib
 matplotlib.use("Agg")
 import pandas as pd
+import pytest
 from unittest.mock import Mock, patch
 
 from scripts.utils import type_to_map as mapping
@@ -8,9 +9,13 @@ from scripts.utils import type_to_map as mapping
 # This checks the type of input data is correctly supplied to the function.
 # The input deliberately contains duplicate case identifiers, an unselected type, 
 # an outside location, and timestamps on either side of the date boundaries. 
-# The expected result is three Offense records before and one after, grouped into one bubble per period.
+# Expected counts are 3 before/1 after for two years, or 4 before/2 after for all dates.
 
-def test_type_to_map_counts_rows_and_applies_filters():
+@pytest.mark.parametrize("years, expected", [
+    (2, [{"Theft": 2, "Robbery": 1}, {"Theft": 0, "Robbery": 1}]),
+    (None, [{"Theft": 3, "Robbery": 1}, {"Theft": 1, "Robbery": 1}])
+])
+def test_type_to_map_counts_rows_and_applies_filters(years, expected):
     """
     Checks Pacific date boundaries, selected types, radius filtering,
     repeated-row counts, shared-coordinate aggregation, and input preservation.
@@ -64,23 +69,20 @@ def test_type_to_map_counts_rows_and_applies_filters():
         figures = mapping.type_to_map(
             data=data, type_column="Type", datetime_column="Datetime",
             locations={"Park": center}, types=["Theft", "Robbery"],
-            count_label="Offense records"
+            years=years, count_label="Offense records"
         )
 
     assert list(figures) == ["Park"]
     figure = figures["Park"]
 
-    # expect three before and one after, counting the repeated case number twice
+    # count every selected row, including repeated case numbers and all requested dates
     assert [ax.get_title() for ax in figure.axes] == [
-        "Before: 3 Offense records",
-        "After: 1 Offense records"
+        f"Before: {sum(expected[0].values())} Offense records",
+        f"After: {sum(expected[1].values())} Offense records"
     ]
 
     # matching coordinates should be combined into one bubble for each period
-    assert [call.args[3].to_dict() for call in draw.call_args_list] == [
-        {"Theft": 2, "Robbery": 1},
-        {"Theft": 0, "Robbery": 1}
-    ]
+    assert [call.args[3].to_dict() for call in draw.call_args_list] == expected
 
     # check that the figure renders and the original dataframe stays unchanged
     figure.canvas.draw()
