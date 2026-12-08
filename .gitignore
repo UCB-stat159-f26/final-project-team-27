@@ -10,3 +10,6 @@ scripts/exploration_force_analysis.ipynb
 outputs/force/.ipynb_checkpoints
 
 
+
+# MyST build outputs
+_build
