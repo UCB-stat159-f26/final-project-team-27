@@ -3,7 +3,11 @@
 **Author**: Urwa Irfan, Anh Tran, Melanie T. Huynh
 
 ## Description
-This project aims to 
+This project examines reported offenses, police stops, and use of force in Berkeley pre- and post-closure of People's Park on January 4, 2024. 
+Using Berkeley Police Department datasets, we compare spatial and temporal patterns around People's Park, Downtown Berkeley BART, and Target at University Avenue and Sacramento Street. 
+We explain the assumptions behind the selected locations and spatial range, then present analyses of each dataset. 
+We duly note that this project is observational and exploratory. 
+We use the closure of People's Park as a reference date for comparing patterns, without attributing observed trends or differences uniquely to the closure. 
 This project was completed for as a final assignment for STAT 159/259 at UC Berkeley in Fall 2026.
 
 ### Source Data
