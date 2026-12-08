@@ -7,21 +7,22 @@ This project aims to
 This project was completed for as a final assignment for STAT 159/259 at UC Berkeley in Fall 2026.
 
 ### Source Data
-- Arrests Data () from [Berkeley Police Department Transparency Hub]()
-- Use of Force Data [Berkeley Police Department Transparency Hub]()
-- Stop Data (2020 - 2023) from [Berkeley Police Department Transparency Hub]()
-- Stop Data (2024 - Current) from [Berkeley Police Department Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/078f7d987228453ca30cf7a99311d8de/about)
+All source data is taken from the Berkeley Police Department Transparency Hub. 
+- [Arrests Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search?q=pd%20cases)
+- [Use of Force Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/589c81d7e33f49748525c9c9df751ab7/explore )
+- [Stop Data (2020 - 2023)](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/35cc0ccb17ba400b93cba5db5a37b140/about )
+- [Stop Data (2024 - Current)](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/078f7d987228453ca30cf7a99311d8de/about)
 
 ## Dependencies
 
 ### Environment and packages 
-
+This repository uses a mixed language environment of Python and R. Separate Python and R kernels are sufficient for this code. 
 The provided `environment.yml` contains the packages necessary to replicate the scripts. Please follow the instructions below to replicate:
 - Clone the repository.
 - In the project's root, run the commands below to create the Python environment:
 ```bash
 conda env create -f environment.yml
-conda activate stat259_proj02
+conda activate stat159-259-team27-final
 ```
 
 ### Make for report files
