@@ -21,19 +21,9 @@ All source data is taken from the Berkeley Police Department Transparency Hub.
 
 ### Environment and packages 
 This repository uses a mixed language environment of Python and R. Separate Python and R kernels are sufficient for this code. 
-The provided `environment.yml` contains the packages necessary to replicate the scripts. Please follow the instructions below to replicate:
-- Clone the repository.
-- In the project's root, run the commands below to create the Python environment:
-```bash
-conda env create -f environment.yml
-conda activate stat159-259-team27-final
-```
+The provided `environment.yml` contains the packages necessary to replicate the scripts. 
 
-### Make for report files
-Use GNU Make and Quarto to generate the reports from scratch. 
-Quarto 1.10.19 was used to render the reports. 
-TeX distribution with LuaLaTeX support was used to generate the PDF report.
-To generate the clean data, PNG plot, and both reports, run:
+Use GNU Make to create the environment and run the workflow by running the following command in the project's root:
 ```bash
 make all
 ```
@@ -45,6 +35,8 @@ final-project-team-27/
     README.md
     LICENSE.md # GPL v3 license for code
     environment.yml # conda environment file
+    main.ipynb # website notebook, main page landed
+    author_contribs.ipynb # notebook for author contributions
     Makefile 
     ai-documentation.txt # Use of AI statement
     instructions.md # final project instructions
@@ -99,9 +91,6 @@ final-project-team-27/
             relative_change_total_stops.csv # table of change in total stops by location
             share_total_property_seized.png # percentage of location's stops with property seized
             share_total_stops.png # percentage of citywide stops by location
-    report/
-        report.md
-        report.pdf
     tests/ # testing scripts for utility functions 
         test_spatial_to_coords.py # test for spatial_to_coords.py
         test_type_to_map.py # test for type_to_map.py
