@@ -1,6 +1,8 @@
 # Final Project - TITLE
 
-**Author**: Urwa Irfan, Anh Tran, Melanie T. Huynh
+**Authors**: Urwa Irfan, Anh Tran, Melanie T. Huynh
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-27/main?urlpath=%2Fdoc%2Ftree%2FREADME.md)  [![MyST](https://img.shields.io/badge/launch-MyST-orange)](https://ucb-stat159-f26.github.io/final-project-team-27/)
 
 ## Description
 This project examines reported offenses, police stops, and use of force in Berkeley pre- and post-closure of People's Park on January 4, 2024. 
