@@ -8,7 +8,7 @@ Using Berkeley Police Department datasets, we compare spatial and temporal patte
 We explain the assumptions behind the selected locations and spatial range, then present analyses of each dataset. 
 We duly note that this project is observational and exploratory. 
 We use the closure of People's Park as a reference date for comparing patterns, without attributing observed trends or differences uniquely to the closure. 
-This project was completed for as a final assignment for STAT 159/259 at UC Berkeley in Fall 2026.
+This project was completed for a final assignment for STAT 159/259 at UC Berkeley in Fall 2026.
 
 ### Source Data
 All source data is taken from the Berkeley Police Department Transparency Hub. 
