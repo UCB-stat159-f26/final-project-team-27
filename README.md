@@ -1,0 +1,114 @@
+# Final Project - TITLE
+
+**Author**: Urwa Irfan, Anh Tran, Melanie T. Huynh
+
+## Description
+This project aims to 
+This project was completed for as a final assignment for STAT 159/259 at UC Berkeley in Fall 2026.
+
+### Source Data
+- Arrests Data () from [Berkeley Police Department Transparency Hub]()
+- Use of Force Data [Berkeley Police Department Transparency Hub]()
+- Stop Data (2020 - 2023) from [Berkeley Police Department Transparency Hub]()
+- Stop Data (2024 - Current) from [Berkeley Police Department Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/078f7d987228453ca30cf7a99311d8de/about)
+
+## Dependencies
+
+### Environment and packages 
+
+The provided `environment.yml` contains the packages necessary to replicate the scripts. Please follow the instructions below to replicate:
+- Clone the repository.
+- In the project's root, run the commands below to create the Python environment:
+```bash
+conda env create -f environment.yml
+conda activate stat259_proj02
+```
+
+### Make for report files
+Use GNU Make and Quarto to generate the reports from scratch. 
+Quarto 1.10.19 was used to render the reports. 
+TeX distribution with LuaLaTeX support was used to generate the PDF report.
+To generate the clean data, PNG plot, and both reports, run:
+```bash
+make all
+```
+
+## File Structure
+```{.markdown code-line-numbers="false"}
+final-project-team-27/
+    .gitignore
+    README.md
+    LICENSE.md # GPL v3 license for code
+    environment.yml # conda environment file
+    Makefile 
+    ai-documentation.txt # Use of AI statement
+    instructions.md # final project instructions
+    data/
+        raw/ # Original datasets downloaded from Berkeley PD Transparency Hub
+            arrest_2016_current.csv
+            use_of_force.csv
+            stop_data_2020_2023.csv
+            stop_data_2024_current.csv
+        clean/ # Processed datasets for analysis with respective codebooks
+            arrests_data.csv 
+            arrests_data_codebook.md 
+            use_of_force_data.csv
+            use_of_force_codebook.md
+            stop_data.csv 
+            stop_data_codebook.md 
+    scripts/
+        arrests_data_processing.py # preprocess arrests/cases dataset for analysis
+        force_data_processing.ipynb # preprocess force dataset for analysis	
+        stop_data_processing.ipynb # preprocess stops dataset for analysis
+        spatial_data_processing.py # spatial preprocess for all clean datasets
+        arrests_analysis.ipynb # notebook for arrests data analysis
+        force_analysis.ipynb # notebook for force data analysis
+        stops_analysis.ipynb # notebook for stops data analysis
+        utils/ 
+            spatial_range.py # python script constraining rows of dataset to a spatial range 
+            spatial_range.R # R script constraining rows of dataset to a spatial range 
+            spatial_to_coords.py # finds latitude/longitude coordinates for all datasets
+            type_to_map.py # plots data on spatial map of Berkeley
+            unique_stop_data_column.R # 
+    outputs/
+        arrests/
+            downtown_bart_map.png # map of incidents around downtown BART
+            incident_type_share_changes.png # top 8 incidents pre-/post- People's Park closure
+            monthly_trends.png # trend of monthly volume of cases and offenses in 3 locations
+            peoples_park_map.png # map of incidents around People's Park
+            target_map.png # map of incidents around Target on University Ave.
+            volume_before_after.png # volume of cases and offenses in 3 locations
+        force/
+            fig_a_force_before_after_closure.png # avg. and percentage of force usage pre-/post-closure
+            fig_b_force_severity_dist.png # level severity breakdown pre-/post-closure
+            fig_c_force_severity_reason.png # spread of force severity by reason 
+            fig_d_montly_rate_force_reason.png # monthly rate of force reasons by location pre-/post-closure
+            normalized_summary_avgactions_forcelevels.csv # table of pre-/post-closure force summary by location
+            reason_summary.csv # table of use-of-force reason
+            reason_with_closure_summary.csv # table for pre-/post-closure monthly volume summary 
+        stops/
+            quantity_total_property_seized.png # quantity of top 5 stops with property seized
+            quantity_total_stop_results.png # quantity of top 5 stop results
+            quantity_total_stops.png # quantity of stops and by type of stop across 3 locations
+            relative_change_stop_results.png # relative change in top 5 stop results 
+            relative_change_total_stops.csv # table of change in total stops by location
+            share_total_property_seized.png # percentage of location's stops with property seized
+            share_total_stops.png # percentage of citywide stops by location
+    report/
+        report.md
+        report.pdf
+    tests/ # testing scripts for utility functions 
+        test_spatial_to_coords.py # test for spatial_to_coords.py
+        test_type_to_map.py # test for type_to_map.py
+        test_spatial_range.py # python test for spatial_range.py
+```
+
+## Licensing
+
+The assets in this repository are split under different licenses to ensure maximum reproducibility of this work and any work derived from it:
+
+- **Code:** All source code (`.py`, `.R`, `.ipynb`) is licensed under the [GNU GPL v3 License](LICENSE).
+
+- **Data:** All datasets in the `/data` directory are dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+
+- **Narrative & Visuals:** All documentation, text, and figures (`/outputs`, `.ipynb`) are licensed under [CC BY-SA 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/).
