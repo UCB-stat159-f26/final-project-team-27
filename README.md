@@ -62,7 +62,7 @@ final-project-team-27/
             stop_data.csv 
             stop_data_codebook.md 
     scripts/
-        arrests_data_processing.py # preprocess arrests/cases dataset for analysis
+        arrests_data_processing.ipynb # preprocess arrests/cases dataset for analysis
         force_data_processing.ipynb # preprocess force dataset for analysis	
         stop_data_processing.ipynb # preprocess stops dataset for analysis
         spatial_data_processing.py # spatial preprocess for all clean datasets
