@@ -20,13 +20,15 @@ All source data is taken from the Berkeley Police Department Transparency Hub.
 ## Dependencies
 
 ### Environment and packages 
-This repository uses a mixed language environment of Python and R. Separate Python and R kernels are sufficient for this code. 
-The provided `environment.yml` contains the packages necessary to replicate the scripts. 
+This repository uses a mixed language environment of Python and R. 
+The provided `environment.yml` contains the dependencies needed to replicate the analyses. 
 
-Use GNU Make to create the environment and run the workflow by running the following command in the project's root:
+Use GNU Make from the project's root:
 ```bash
+make env
 make all
 ```
+The `env` target creates the project's Conda environment, or updates it using `environment.yml` if it already exists. The `all` target runs all notebooks to reproduce the preprocessing, analyses, and outputs. 
 
 ## File Structure
 ```{.markdown code-line-numbers="false"}
