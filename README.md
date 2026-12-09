@@ -26,9 +26,28 @@ The provided `environment.yml` contains the dependencies needed to replicate the
 Use GNU Make from the project's root:
 ```bash
 make env
+make test
 make all
+make site
+make clean
 ```
-The `env` target creates the project's Conda environment, or updates it using `environment.yml` if it already exists. The `all` target runs all notebooks to reproduce the preprocessing, analyses, and outputs. 
+
+**Makefile Targets**
+
+1. `make env`: Creates the stat159-259-team27-final Conda environment using `environment.yml` (or updates it if it already exists) and registers the R kernel (IRkernel) with Jupyter
+
+2. `make test`: Runs the unit tests in `tests/` to verify the standalone spatial and data-processing helper functions before executing the notebooks
+
+3. `make all`: Executes the entire reproducible pipeline 
+   * `process` - Runs the initial data cleaning notebooks (`arrests_data_processing.ipynb`, `force_data_processing.ipynb`, `stop_data_processing.ipynb`)
+   * `spatial` - Runs `scripts/spatial_data_processing.py` to append coordinates and standardized location columns to the cleaned datasets
+   * `analyze` - Runs the analysis notebooks (`arrests_analysis.ipynb`, `force_analysis.ipynb`, `stops_analysis.ipynb`) to generate all figures and summary tables in `outputs/`
+   * `report` — Executes main.ipynb and author_contribs.ipynb to update the final narrative and contribution notebooks
+
+4. `make site`: Renders the static MyST HTML website locally
+
+5. `make clean`: Removes generated cleaned CSVs, output figures/tables, and temporary build caches to be able to run a clean rebuild
+
 
 ## File Structure
 ```{.markdown code-line-numbers="false"}
