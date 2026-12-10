@@ -38,11 +38,11 @@ make clean
 
 2. `make test`: Runs the unit tests in `tests/` to verify the standalone spatial and data-processing helper functions before executing the notebooks
 
-3. `make all`: Executes the entire reproducible pipeline 
+3. `make all`: Executes the entire pipeline from cleaning to analysis to reports
    * `process` - Runs the initial data cleaning notebooks (`arrests_data_processing.ipynb`, `force_data_processing.ipynb`, `stop_data_processing.ipynb`)
    * `spatial` - Runs `scripts/spatial_data_processing.py` to append coordinates and standardized location columns to the cleaned datasets
    * `analyze` - Runs the analysis notebooks (`arrests_analysis.ipynb`, `force_analysis.ipynb`, `stops_analysis.ipynb`) to generate all figures and summary tables in `outputs/`
-   * `report` — Executes main.ipynb and author_contribs.ipynb to update the final narrative and contribution notebooks
+   * `report` - Executes main.ipynb and author_contribs.ipynb to update the final narrative and contribution notebooks
 
 4. `make site`: Renders the static MyST HTML website locally
 
