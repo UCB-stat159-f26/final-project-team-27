@@ -1,4 +1,4 @@
-# Final Project - TITLE
+# Final Project: Exploratory Analysis of Berkeley Police Data Pre- and Post-Closure of People's Park
 
 **Authors**: Urwa Irfan, Anh Tran, Melanie T. Huynh
 

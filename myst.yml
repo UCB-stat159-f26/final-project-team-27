@@ -2,7 +2,7 @@
 version: 1
 project:
   id: 4eb6a67d-179e-4d7d-b460-abeed9ba6775
-  title: "project name"
+  title: "Exploratory Analysis of Berkeley Police Data Pre- and Post-Closure of People's Park"
   authors:
     - name: "Melanie Huynh"
       github: huynmela
