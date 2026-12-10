@@ -1,4 +1,4 @@
-source("scripts/utils/unique_stop_data_column.R")
+source("../scripts/utils/unique_stop_data_column.R")
 library(testthat)
 library(dplyr)
 
