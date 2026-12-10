@@ -1,9 +1,9 @@
 # See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
-  # jupyter: # to be checked when environment is added
-  #   binder: 
-  #     repo: https://github.com/UCB-stat159-f26/final-project-team-27
+  jupyter:
+    binder: 
+      repo: https://github.com/UCB-stat159-f26/final-project-team-27
   id: 4eb6a67d-179e-4d7d-b460-abeed9ba6775
   title: "project name"
   authors:
@@ -14,7 +14,7 @@ project:
     - name: "Anh Tran"
       github: aanht
   github: https://github.com/UCB-stat159-f26/final-project-team-27
-  # binder:  # to be checked when environment is added
+  binder:  https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-27/main?urlpath=%2Fdoc%2Ftree%2FREADME.md
   license:
     code:
       id: GPL-3.0-or-later
@@ -27,6 +27,7 @@ project:
       children:
         - title: Data Processing
           children:
+            - file: scripts/arrests_data_processing.ipynb
             - file: scripts/force_data_processing.ipynb
             - file: scripts/stop_data_processing.ipynb
         - title: Data Analysis
