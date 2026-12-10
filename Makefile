@@ -54,7 +54,7 @@ test:
 # Build the MyST website locally
 site:
 	@echo "Building MyST HTML website"
-	myst build --html
+	myst start
 
 # Remove generated data, plots, and build files
 clean:

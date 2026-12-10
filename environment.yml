@@ -21,4 +21,6 @@ dependencies:
   - r-tidyverse=2.0.0
   - r-tidytable=0.11.1
   - pytest=9.2.0
-  - r-testthat
+  - r-testthat=3.3.2
+  - mystmd=1.15.0
+  - jupyterlab-myst=2.7.0
