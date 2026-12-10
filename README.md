@@ -68,7 +68,7 @@ final-project-team-27/
             spatial_range.R # R script constraining rows of dataset to a spatial range 
             spatial_to_coords.py # finds latitude/longitude coordinates for all datasets
             type_to_map.py # plots data on spatial map of Berkeley
-            unique_stop_data_column.R # 
+            unique_stop_data_column.R # extracts individual values where condensed into one row in the stops dataset
     outputs/
         arrests/
             downtown_bart_map.png # map of incidents around downtown BART
@@ -97,6 +97,7 @@ final-project-team-27/
         test_spatial_to_coords.py # test for spatial_to_coords.py
         test_type_to_map.py # test for type_to_map.py
         test_spatial_range.py # python test for spatial_range.py
+        test_unique_stop_data_column.R # R test for unique_stop_data_column.R
 ```
 
 ## Licensing
