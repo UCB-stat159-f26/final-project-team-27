@@ -1,9 +1,6 @@
 # See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
-  jupyter:
-    binder: 
-      repo: https://github.com/UCB-stat159-f26/final-project-team-27
   id: 4eb6a67d-179e-4d7d-b460-abeed9ba6775
   title: "project name"
   authors:
