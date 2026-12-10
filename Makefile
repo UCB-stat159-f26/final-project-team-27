@@ -49,6 +49,7 @@ report:
 test:
 	@echo "Running unit tests"
 	$(RUN) python -m pytest
+	$(RUN) Rscript -e "testthat::test_file('tests/test_unique_stop_data_column.R')"
 
 # Build the MyST website locally
 site:
