@@ -7,7 +7,7 @@
 #' unique_stop_data_column(df_stop_data, "ForceActionsTaken")
 unique_stop_data_column = function(df, col) {
     df |>
-        filter(.data[[col]] != "None") |>
+        filter(.data[[col]] != "None" | (!is.na(.data[[col]]))) |> # filter blanks
         dplyr::pull(.data[[col]]) |>
         stringr::str_split("\\|") |>
         unlist() |>

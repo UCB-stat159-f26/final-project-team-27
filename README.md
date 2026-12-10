@@ -1,6 +1,8 @@
 # Final Project - TITLE
 
-**Author**: Urwa Irfan, Anh Tran, Melanie T. Huynh
+**Authors**: Urwa Irfan, Anh Tran, Melanie T. Huynh
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-27/main?urlpath=%2Fdoc%2Ftree%2FREADME.md)  [![MyST](https://img.shields.io/badge/launch-MyST-orange)](https://ucb-stat159-f26.github.io/final-project-team-27/)
 
 ## Description
 This project examines reported offenses, police stops, and use of force in Berkeley pre- and post-closure of People's Park on January 4, 2024. 
@@ -26,12 +28,31 @@ The provided `environment.yml` contains the dependencies needed to replicate the
 Use GNU Make from the project's root:
 ```bash
 make env
+make test
 make all
+make site
+make clean
 ```
-The `env` target creates the project's Conda environment, or updates it using `environment.yml` if it already exists. The `all` target runs all notebooks to reproduce the preprocessing, analyses, and outputs. 
+
+**Makefile Targets**
+
+1. `make env`: Creates the stat159-259-team27-final Conda environment using `environment.yml` (or updates it if it already exists) and registers the R kernel (IRkernel) with Jupyter
+
+2. `make test`: Runs the unit tests in `tests/` to verify the standalone spatial and data-processing helper functions before executing the notebooks
+
+3. `make all`: Executes the entire pipeline from cleaning to analysis to reports
+   * `process` - Runs the initial data cleaning notebooks (`arrests_data_processing.ipynb`, `force_data_processing.ipynb`, `stop_data_processing.ipynb`)
+   * `spatial` - Runs `scripts/spatial_data_processing.py` to append coordinates and standardized location columns to the cleaned datasets
+   * `analyze` - Runs the analysis notebooks (`arrests_analysis.ipynb`, `force_analysis.ipynb`, `stops_analysis.ipynb`) to generate all figures and summary tables in `outputs/`
+   * `report` - Executes main.ipynb and author_contribs.ipynb to update the final narrative and contribution notebooks
+
+4. `make site`: Renders the static MyST HTML website locally
+
+5. `make clean`: Removes generated cleaned CSVs, output figures/tables, and temporary build caches to be able to run a clean rebuild
+
 
 ## File Structure
-```{.markdown code-line-numbers="false"}
+```text
 final-project-team-27/
     .gitignore
     README.md
@@ -68,7 +89,7 @@ final-project-team-27/
             spatial_range.R # R script constraining rows of dataset to a spatial range 
             spatial_to_coords.py # finds latitude/longitude coordinates for all datasets
             type_to_map.py # plots data on spatial map of Berkeley
-            unique_stop_data_column.R # 
+            unique_stop_data_column.R # extracts individual values where condensed into one row in the stops dataset
     outputs/
         arrests/
             downtown_bart_map.png # map of incidents around downtown BART
@@ -97,6 +118,7 @@ final-project-team-27/
         test_spatial_to_coords.py # test for spatial_to_coords.py
         test_type_to_map.py # test for type_to_map.py
         test_spatial_range.py # python test for spatial_range.py
+        test_unique_stop_data_column.R # R test for unique_stop_data_column.R
 ```
 
 ## Licensing
