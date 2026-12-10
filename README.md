@@ -52,7 +52,7 @@ make clean
 
 
 ## File Structure
-```text
+```{code} python
 final-project-team-27/
     .gitignore
     README.md
