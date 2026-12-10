@@ -33,8 +33,7 @@ make all
 The `env` target creates the project's Conda environment, or updates it using `environment.yml` if it already exists. The `all` target runs all notebooks to reproduce the preprocessing, analyses, and outputs. 
 
 ## File Structure
-
-```{code} python
+```{.markdown code-line-numbers="false"}
 final-project-team-27/
     .gitignore
     README.md
